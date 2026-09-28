@@ -100,9 +100,10 @@ hl.gesture({
     direction = "horizontal",
     action = "workspace",
 })
+
 hl.device({
-    name = "epic-mouse-v1",
-    sensitivity = -0.5,
+    name = "logitech-mx-anywhere-3s",
+    sensitivity = -0.65,
 })
 
 local mainMod = "ALT"
