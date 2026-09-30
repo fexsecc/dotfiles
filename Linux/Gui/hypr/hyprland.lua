@@ -137,6 +137,21 @@ hl.bind("SUPER + d", hl.dsp.layout("removemaster"))
 -- MOD + TAB to go to previous workspace
 hl.bind(mainMod .. " + TAB", hl.dsp.focus({ workspace = "previous" }))
 
+-- Use lua plugin for workspace focus/move logic
+package.path = package.path .. ";./?.lua;./?/init.lua"
+local smw = require("plugins.split-monitor-workspaces")
+smw.setup({
+    workspace_count = 10,
+})
+for i = 1, smw.get_amount_of_workspaces() do
+    local n = tostring(i)
+    if n == "10" then n = "0" end -- Optional if you configured 10 workspaces: bind workspace 10 to SUPER + 0
+    -- Switch to the Nth workspace on the currently focused monitor.
+    hl.bind(mainMod .. " +" .. n, smw.workspace(n))
+    -- Move the active window to the Nth workspace on the currently focused monitor silently (no focus change).
+    hl.bind(mainMod .. " + SHIFT +" .. n, smw.move_to_workspace_silent(n))
+end
+
 -- Extra monitors config
 hl.bind("SUPER + 1", hl.dsp.focus({ monitor = 0 }))
 hl.bind("SUPER + 2", hl.dsp.focus({ monitor = 1 }))
@@ -146,30 +161,6 @@ hl.bind("SUPER + SHIFT + 1", hl.dsp.window.move({ monitor = "0" }))
 hl.bind("SUPER + SHIFT + 2", hl.dsp.window.move({ monitor = "1" }))
 hl.bind("SUPER + SHIFT + 3", hl.dsp.window.move({ monitor = "2" }))
 hl.bind("SUPER + SHIFT + 4", hl.dsp.window.move({ monitor = "3" }))
-
--- Core workspace focus keybinds
-hl.bind(mainMod .. " + 1", hl.dsp.focus({workspace = 1}))
-hl.bind(mainMod .. " + 2", hl.dsp.focus({workspace = 2}))
-hl.bind(mainMod .. " + 3", hl.dsp.focus({workspace = 3}))
-hl.bind(mainMod .. " + 4", hl.dsp.focus({workspace = 4}))
-hl.bind(mainMod .. " + 5", hl.dsp.focus({workspace = 5}))
-hl.bind(mainMod .. " + 6", hl.dsp.focus({workspace = 6}))
-hl.bind(mainMod .. " + 7", hl.dsp.focus({workspace = 7}))
-hl.bind(mainMod .. " + 8", hl.dsp.focus({workspace = 8}))
-hl.bind(mainMod .. " + 9", hl.dsp.focus({workspace = 9}))
-hl.bind(mainMod .. " + 0", hl.dsp.focus({workspace = 10}))
-
--- Core workspace move keybinds
-hl.bind(mainMod .. " + SHIFT + 1", hl.dsp.window.move({workspace = 1}))
-hl.bind(mainMod .. " + SHIFT + 2", hl.dsp.window.move({workspace = 2}))
-hl.bind(mainMod .. " + SHIFT + 3", hl.dsp.window.move({workspace = 3}))
-hl.bind(mainMod .. " + SHIFT + 4", hl.dsp.window.move({workspace = 4}))
-hl.bind(mainMod .. " + SHIFT + 5", hl.dsp.window.move({workspace = 5}))
-hl.bind(mainMod .. " + SHIFT + 6", hl.dsp.window.move({workspace = 6}))
-hl.bind(mainMod .. " + SHIFT + 7", hl.dsp.window.move({workspace = 7}))
-hl.bind(mainMod .. " + SHIFT + 8", hl.dsp.window.move({workspace = 8}))
-hl.bind(mainMod .. " + SHIFT + 9", hl.dsp.window.move({workspace = 9}))
-hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({workspace = 10}))
 
 -- Workspace cycling
 hl.bind(mainMod .. " + a", hl.dsp.focus( {workspace = "e-1"}))

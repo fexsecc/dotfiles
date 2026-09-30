@@ -58,6 +58,18 @@ cp -r ./hypr/ "$XDG_CONFIG_HOME/"
 cp ../../Assets/nasa.jpg "$XDG_CONFIG_HOME/hypr/"
 cp ../../Assets/morfeu.jpg "$XDG_CONFIG_HOME/hypr/"
 cp -r ./waybar/ "$XDG_CONFIG_HOME/"
+### hyprland plugins
+mkdir -p "$XDG_CONFIG_HOME/hypr/plugins/"
+cd "$XDG_CONFIG_HOME/hypr/plugins/"
+if [ ! -d "$XDG_CONFIG_HOME/hypr/plugins/split-monitor-workspaces" ]; then
+    git clone https://github.com/zjeffer/split-monitor-workspaces
+else
+    cd -
+    cd "$XDG_CONFIG_HOME/hypr/plugins/split-monitor-workspaces/"
+    git pull
+    cd -
+fi
+###
 cp ./misc/zprofile "$HOME/.zprofile"
 systemctl --user enable hypridle.service
 systemctl --user enable hyprpaper.service
