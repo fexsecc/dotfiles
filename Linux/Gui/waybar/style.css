@@ -416,6 +416,15 @@ label:focus {
   color: #e78284;
 }
 
+#mpris {
+    color: #ffffff;
+    padding: 0 10px;
+}
+
+#mpris.paused {
+    color: #dddddd;
+}
+
 #tray {
   border-top-left-radius: 6px;
   border-bottom-left-radius: 6px;
