@@ -19,6 +19,7 @@ local terminal = "alacritty"
 local fileManager = "pcmanfm-qt"
 local menu = "vicinae toggle"
 local browser = "chromium --enable-features=UseOzonePlatform --ozone-platform=wayland --incognito"
+local music = "spotify --enable-features=UseOzonePlatform --ozone-platform=wayland"
 local notes = "obsidian"
 local keepass = "keepassxc"
 local discord = "vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland"
@@ -116,6 +117,7 @@ hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(music))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd(notes))
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.exec_cmd(keepass))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(discord))
