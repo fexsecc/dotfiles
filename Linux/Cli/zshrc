@@ -83,3 +83,4 @@ alias exprn="cp ~/code/python/template.py ./exploit.py"
 alias venvrn="python -m venv venv; source ./venv/bin/activate"
 alias lock="hyprlock"
 alias python=python3
+alias yay="yay --sudoloop"
