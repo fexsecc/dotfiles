@@ -96,3 +96,5 @@ sed -i s/user123/$USER/g "$XDG_CONFIG_HOME/gtk-3.0/bookmarks"
 # virt-manager QEMU/KVM setup
 sudo systemctl enable libvirtd
 sudo usermod -aG libvirt,kvm $USER
+# udev rules for laptops
+sudo cp ./misc/99-power-profiles.rules /etc/udev/rules.d/
