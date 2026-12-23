@@ -85,6 +85,15 @@ systemctl --user enable darkman.service
 systemctl --user restart darkman.service
 # xdg-mime defaults for xdg-open
 CopyConfig "./misc/mimeapps.list" "$XDG_CONFIG_HOME"
+
+# ungoogled-chromium always incognito mode, set to 0 and restart to upgrade extensions
+sudo mkdir -p /etc/chromium/policies/managed
+sudo tee /etc/chromium/policies/managed/incognito.json >/dev/null <<'EOF'
+{
+  "IncognitoModeAvailability": 2
+}
+EOF
+
 # Audio
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 # pcmanfm-qt config
