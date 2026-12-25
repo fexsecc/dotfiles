@@ -5,15 +5,24 @@ hl.monitor({
     scale = "1.2",
 })
 
+hl.monitor({
+  output = "desc:Lenovo Group Limited R24e UPA74020",
+  mode = "1920x1080@180",
+  bitdepth = 8,
+  cm = "srgb",
+  supports_hdr = -1,
+  supports_wide_color = -1,
+  vrr = 0,
+})
+
+
 -- Quick plug monitors with their negotiated settings
---monitor = , preferred, auto, 1
 hl.monitor({
     output = "",
     mode = "1920x1080@60",
     position = "auto",
     scale = "1",
 })
-
 
 local terminal = "alacritty"
 local fileManager = "pcmanfm-qt"
