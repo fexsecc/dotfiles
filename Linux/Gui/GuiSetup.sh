@@ -53,12 +53,13 @@ cp -r ./alacritty/ "$XDG_CONFIG_HOME/"
 # set default to light
 ln -sf "$XDG_CONFIG_HOME/alacritty/light.toml" "$XDG_CONFIG_HOME/alacritty/theme.toml"
 
+
 # hyprland config
 cp -r ./hypr/ "$XDG_CONFIG_HOME/"
 cp ../../Assets/nasa.jpg "$XDG_CONFIG_HOME/hypr/"
 cp ../../Assets/morfeu.jpg "$XDG_CONFIG_HOME/hypr/"
 cp -r ./waybar/ "$XDG_CONFIG_HOME/"
-### hyprland plugins
+## hyprland plugins
 mkdir -p "$XDG_CONFIG_HOME/hypr/plugins/"
 cd "$XDG_CONFIG_HOME/hypr/plugins/"
 if [ ! -d "$XDG_CONFIG_HOME/hypr/plugins/split-monitor-workspaces" ]; then
@@ -69,20 +70,23 @@ else
     git pull
     cd -
 fi
-###
 cp ./misc/zprofile "$HOME/.zprofile"
 systemctl --user enable hypridle.service
 systemctl --user enable hyprpaper.service
 sudo usermod -aG video,input $USER
 echo "[*] Reboot is required for groups to refresh"
+
+
 # dunst notification daemon
 CopyConfig "./misc/dunstrc" "$XDG_CONFIG_HOME/dunst" "dunstrc"
+
 # darkman - switch between light/dark mode depending on sunset
 CopyConfig "./misc/darkman/config.yaml" "$XDG_CONFIG_HOME/darkman"
 # For some reason uses XDG_DATA_HOME
 CopyConfig "./misc/darkman/scripts/change_theme.sh" "$XDG_DATA_HOME/darkman"
 systemctl --user enable darkman.service
 systemctl --user restart darkman.service
+
 # xdg-mime defaults for xdg-open
 CopyConfig "./misc/mimeapps.list" "$XDG_CONFIG_HOME"
 
@@ -96,14 +100,20 @@ EOF
 
 # Audio
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
+
 # pcmanfm-qt config
 CopyConfig "./misc/pcmanfm-qt/settings.conf" "$XDG_CONFIG_HOME/pcmanfm-qt/default/"
 sed -i s/user123/$USER/g "$XDG_CONFIG_HOME/pcmanfm-qt/default/settings.conf"
 # file picker bookmarks
 CopyConfig "./misc/gtk-3.0/bookmarks" "$XDG_CONFIG_HOME/gtk-3.0/"
 sed -i s/user123/$USER/g "$XDG_CONFIG_HOME/gtk-3.0/bookmarks"
+
 # virt-manager QEMU/KVM setup
 sudo systemctl enable libvirtd
 sudo usermod -aG libvirt,kvm $USER
+
 # udev rules for laptops
 sudo cp ./misc/99-power-profiles.rules /etc/udev/rules.d/
+
+# zathura config
+CopyConfig "./misc/zathurarc" "$XDG_CONFIG_HOME/zathura/"
