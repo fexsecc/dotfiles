@@ -1,1 +1,6 @@
+# Save selection to system clipboard
 set selection-clipboard clipboard
+# Padding
+set statusbar-h-padding 0
+set statusbar-v-padding 0
+set page-padding 1
