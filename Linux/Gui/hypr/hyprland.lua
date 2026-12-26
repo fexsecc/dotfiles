@@ -32,7 +32,7 @@ local music = "spotify --enable-features=UseOzonePlatform --ozone-platform=wayla
 local notes = "obsidian"
 local keepass = "keepassxc"
 local discord = "vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland"
-local screenshot = 'grim -g "$(slurp)" - | wl-copy'
+local draw_tool = 'wayscriber --daemon-toggle'
 local vm = 'GTK_THEME="Adwaita:$(darkman get)" virt-manager'
 local lock = "hyprlock"
 
@@ -133,7 +133,8 @@ hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(discord))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(vm))
 -- Win-Style keybinds
 hl.bind("SUPER + L", hl.dsp.exec_cmd(lock))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(screenshot))
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(draw_tool))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(draw_tool))
 
 -- DWM-like window navigation
 hl.bind(mainMod .. " + m", hl.dsp.group.toggle())

@@ -32,7 +32,7 @@ yay --needed -S \
     vesktop-bin pavucontrol pamixer otf-font-awesome gvfs-smb darkman \
     kvantum qt5-wayland  qt6-wayland papirus-icon-theme power-profiles-daemon \
     qemu-desktop libvirt virt-manager git base-devel dnsmasq edk2-ovmf nftables\
-    mesa-utils libnotify mpd playerctl
+    mesa-utils libnotify mpd playerctl wayscriber-bin wayscriber-configurator
 
 # NOTE: cannot use for root owned dirs! (e.g. /etc/conf.d)
 CopyConfig() {
@@ -76,6 +76,9 @@ systemctl --user enable hyprpaper.service
 sudo usermod -aG video,input $USER
 echo "[*] Reboot is required for groups to refresh"
 
+# wayscriber drawing and screenshots
+systemctl --user enable --now wayscriber.service
+CopyConfig "./misc/wayscriber/config.toml" "$XDG_CONFIG_HOME/wayscriber/"
 
 # dunst notification daemon
 CopyConfig "./misc/dunstrc" "$XDG_CONFIG_HOME/dunst" "dunstrc"
