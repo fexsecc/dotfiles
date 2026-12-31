@@ -2,21 +2,21 @@
 black = "#000000"
 blue = "#000000"
 cyan = "#000000"
-green = "#000000"
+green = "#008000"
 magenta = "#000000"
 red = "#ff0000"
 white = "#000000"
-yellow = "#b37700"
+yellow = "#bf5700"
 
 [colors.normal]
 black = "#000000"
 blue = "#000000"
 cyan = "#000000"
-green = "#000000"
+green = "#008000"
 magenta = "#000000"
 red = "#ff0000"
 white = "#000000"
-yellow = "#b37700"
+yellow = "#bf5700"
 
 [colors.primary]
 background = "#ffffff"
@@ -24,11 +24,11 @@ foreground = "#000000"
 
 [colors.search.matches]
 foreground = "#000000"
-background = "#055d20"
+background = "#5cd65c"
 
 [colors.search.focused_match]
 foreground = "#000000"
-background = "#4e2c00"
+background = "#ff9933"
 
 [colors.footer_bar]
 background = "#e5e5e6"
@@ -36,7 +36,7 @@ foreground = "#000000"
 
 [colors.hints.start]
 foreground = "#000000"
-background = "#4e2c00"
+background = "#ff9933"
 
 [colors.hints.end]
 foreground = "#000000"
