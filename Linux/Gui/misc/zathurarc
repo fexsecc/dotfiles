@@ -4,4 +4,3 @@ set selection-notification false
 # Padding
 set statusbar-h-padding 0
 set statusbar-v-padding 0
-set page-padding 1
